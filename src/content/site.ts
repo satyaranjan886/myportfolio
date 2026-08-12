@@ -20,6 +20,7 @@ export const site: SiteConfig = {
     label: "Open to discussing selected freelance and full-time opportunities",
   },
   social: {
+    github: "https://github.com/satyaranjan886",
     linkedin: resumePersonal.linkedin,
     email: resumePersonal.email,
   },

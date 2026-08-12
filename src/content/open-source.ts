@@ -15,7 +15,14 @@ import type { OpenSourceRepo } from "@/types";
  * }
  */
 export const openSourceRepos: OpenSourceRepo[] = [
-  // Add public repositories here when ready. Do not invent stars or private repos.
+  {
+    name: "CineMatch_AI",
+    description:
+      "Personalized movie discovery platform with hybrid AI recommendations — collaborative filtering, semantic search, Django API, and Next.js UI.",
+    url: "https://github.com/satyaranjan886/CineMatch_AI",
+    language: "Python",
+    topics: ["ai", "recommendations", "django", "nextjs", "postgresql"],
+  },
 ];
 
 export function getOpenSourceRepos(): OpenSourceRepo[] {
@@ -27,5 +34,5 @@ export type OpenSourceDataSource = "manual" | "github-api";
 
 export const openSourceConfig = {
   source: "manual" as OpenSourceDataSource,
-  profileUrl: undefined as string | undefined,
+  profileUrl: "https://github.com/satyaranjan886",
 };
