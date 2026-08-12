@@ -1,0 +1,240 @@
+/**
+ * Shared content and domain types.
+ * UI components should import these instead of inventing inline shapes.
+ */
+
+export type ContentStatus = "final" | "PROJECT_CONTENT_TODO";
+
+export type ProjectCategory =
+  | "AI"
+  | "SaaS"
+  | "Backend"
+  | "Web"
+  | "Mobile"
+  | "Automation";
+
+export type ProjectStatus =
+  | "shipped"
+  | "in-progress"
+  | "archived"
+  | "example";
+
+export type BuildingStatus = "active" | "paused" | "planned";
+
+export interface SocialLinks {
+  github?: string;
+  linkedin?: string;
+  email?: string;
+}
+
+export interface SiteAvailability {
+  isAvailable: boolean;
+  label: string;
+}
+
+export interface SiteSeo {
+  titleTemplate: string;
+  defaultDescription: string;
+  ogImage?: string;
+}
+
+export interface CurrentlyBuildingItem {
+  id: string;
+  label: string;
+  category: string;
+  status: BuildingStatus;
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  credential: string;
+  startDate?: string;
+  endDate?: string;
+  details?: string;
+  contentStatus: ContentStatus;
+}
+
+export interface CertificationItem {
+  id: string;
+  name: string;
+  issuer: string;
+  year?: string;
+  url?: string;
+  contentStatus: ContentStatus;
+}
+
+export interface ResumeContent {
+  education: EducationItem[];
+  certifications: CertificationItem[];
+  skillGroups?: Array<{ label: string; skills: string[] }>;
+}
+
+export interface SiteConfig {
+  name: string;
+  title: string;
+  tagline: string;
+  summary: string;
+  /** Short hero supporting line (stack / focus). */
+  highlight: string;
+  email: string;
+  /** Optional — shown on contact and resume pages only. */
+  phone?: string;
+  availability: SiteAvailability;
+  social: SocialLinks;
+  location?: string;
+  resumePath?: string;
+  /** Optional privacy policy route or absolute URL. Hidden when unset. */
+  privacyHref?: string;
+  seo: SiteSeo;
+  currentlyBuilding: CurrentlyBuildingItem[];
+  technologies: string[];
+}
+
+export interface AboutFocusArea {
+  id: string;
+  title: string;
+  description: string;
+  topics: string[];
+}
+
+export interface AboutContent {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  approachTitle: string;
+  approach: string;
+  focusAreas: AboutFocusArea[];
+  contentStatus: ContentStatus;
+}
+
+export interface MediaAsset {
+  src: string;
+  alt: string;
+}
+
+export interface ProjectLinks {
+  github?: string;
+  live?: string;
+  caseStudy?: string;
+}
+
+export type ProjectAccessType = "public" | "private" | "nda";
+
+export interface ProjectAccess {
+  type: ProjectAccessType;
+  githubUrl?: string;
+  liveUrl?: string;
+  contactEnabled?: boolean;
+  accessMessage?: string;
+}
+
+/** Generalized or project-specific architecture node for diagrams. */
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  description: string;
+  parentId?: string | null;
+}
+
+export interface Project {
+  slug: string;
+  name: string;
+  shortDescription: string;
+  role?: string;
+  problem: string;
+  solution?: string;
+  features?: string[];
+  contributions?: string[];
+  category: ProjectCategory[];
+  type: string;
+  status: ProjectStatus;
+  technologies: string[];
+  access: ProjectAccess;
+  links: ProjectLinks;
+  image?: MediaAsset;
+  featured: boolean;
+  contentStatus: ContentStatus;
+  overview?: string;
+  architecture?: ArchitectureNode[];
+  implementation?: string;
+  challenges?: string[];
+  decisions?: string[];
+  results?: string[];
+  nextSteps?: string[];
+  screenshots?: MediaAsset[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  projectSlug: string;
+  title: string;
+  summary: string;
+  contentStatus: ContentStatus;
+}
+
+export interface ExperienceItem {
+  id: string;
+  company: string;
+  role: string;
+  startDate: string;
+  endDate: string | "present";
+  location?: string;
+  description: string;
+  technologies: string[];
+  accomplishments: string[];
+  contentStatus: ContentStatus;
+}
+
+export interface Service {
+  id: string;
+  title: string;
+  summary: string;
+  offerings: string[];
+  icon?: string;
+}
+
+/**
+ * Stable shape for open-source cards.
+ * Manual content today; a GitHub API adapter can map into this later.
+ */
+export interface OpenSourceRepo {
+  name: string;
+  description: string;
+  url: string;
+  language?: string;
+  stars?: number;
+  topics?: string[];
+}
+
+export type ContactProjectType =
+  | "ai-llm"
+  | "backend"
+  | "saas"
+  | "full-stack"
+  | "mobile"
+  | "other";
+
+export type ContactBudgetRange =
+  | "undecided"
+  | "under-2k"
+  | "2k-5k"
+  | "5k-10k"
+  | "10k-plus";
+
+export interface ContactPayload {
+  name: string;
+  email: string;
+  projectType: ContactProjectType | string;
+  budgetRange: ContactBudgetRange | string;
+  message: string;
+}
+
+export type ContactFieldErrors = Partial<
+  Record<keyof ContactPayload, string>
+>;
+
+export interface NavItem {
+  href: string;
+  label: string;
+}

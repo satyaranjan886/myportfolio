@@ -1,0 +1,25 @@
+"use client";
+
+import { useCallback, useState } from "react";
+
+export function useCopyToClipboard(resetMs = 2000) {
+  const [copied, setCopied] = useState(false);
+
+  const copy = useCallback(
+    async (value: string) => {
+      if (!value) return false;
+
+      try {
+        await navigator.clipboard.writeText(value);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), resetMs);
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [resetMs],
+  );
+
+  return { copy, copied };
+}
