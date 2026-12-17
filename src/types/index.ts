@@ -207,27 +207,25 @@ export interface OpenSourceRepo {
   topics?: string[];
 }
 
-export type ContactProjectType =
-  | "ai-llm"
-  | "backend"
-  | "saas"
-  | "full-stack"
-  | "mobile"
-  | "other";
-
+/**
+ * Contact form. Required: name, email, message ("What do you need?").
+ * Optional: company/role and an estimated budget bucket.
+ */
 export type ContactBudgetRange =
-  | "undecided"
   | "under-2k"
-  | "2k-5k"
-  | "5k-10k"
-  | "10k-plus";
+  | "2k-10k"
+  | "10k-50k"
+  | "50k-plus";
 
 export interface ContactPayload {
   name: string;
   email: string;
-  projectType: ContactProjectType | string;
-  budgetRange: ContactBudgetRange | string;
+  /** "What do you need?" — problem, constraints, and what done looks like. */
   message: string;
+  /** Optional — company or role. */
+  company?: string;
+  /** Optional — estimated budget bucket (ContactBudgetRange). */
+  budget?: ContactBudgetRange | string;
 }
 
 export type ContactFieldErrors = Partial<

@@ -11,8 +11,8 @@ export const consoleContactProvider: ContactFormProvider = {
     console.info("[contact] Received inquiry (console provider)", {
       name: payload.name,
       email: payload.email,
-      projectType: payload.projectType,
-      budgetRange: payload.budgetRange,
+      company: payload.company ?? "",
+      budget: payload.budget ?? "",
       messageLength: payload.message.length,
     });
 

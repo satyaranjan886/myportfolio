@@ -1,8 +1,8 @@
 "use client";
 
-import { ContactForm } from "@/components/contact/contact-form";
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
+import { ContactForm } from "@/components/contact/contact-form";
 import { EmailWithCopy } from "@/components/ui/email-with-copy";
 import { SocialLink } from "@/components/ui/social-link";
 import { Heading } from "@/components/ui/heading";
@@ -12,19 +12,38 @@ import { site } from "@/content/site";
 import { getSiteEmailHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/**
+ * Reads ?project= so the page can greet a visitor arriving from a project
+ * page. Isolated in its own <Suspense> boundary: useSearchParams forces
+ * client rendering, and without a boundary the whole /contact route would
+ * ship as the route-level loading shell ("Loading page") in the static
+ * export — no H1, no form in the initial HTML.
+ */
+function ProjectContextBanner() {
+  const searchParams = useSearchParams();
+  const projectContextSlug = searchParams.get("project") ?? undefined;
+  const projectContext = useMemo(
+    () => (projectContextSlug ? getProjectBySlug(projectContextSlug) : undefined),
+    [projectContextSlug],
+  );
+
+  if (!projectContext) return null;
+
+  return (
+    <p className="rounded-[var(--ds-radius-md)] border border-border bg-muted/35 px-3 py-2 text-foreground">
+      I&apos;m interested in discussing:{" "}
+      <span className="font-medium">{projectContext.name}</span>
+    </p>
+  );
+}
+
 export function ContactSection({
   className,
 }: {
   className?: string;
 }) {
-  const searchParams = useSearchParams();
-  const projectContextSlug = searchParams.get("project") ?? undefined;
   const heading = getContactPageHeading();
   const emailHref = getSiteEmailHref();
-  const projectContext = useMemo(
-    () => (projectContextSlug ? getProjectBySlug(projectContextSlug) : undefined),
-    [projectContextSlug],
-  );
   const emailLabel =
     site.social.email ??
     (site.email !== "PROJECT_CONTENT_TODO" ? site.email : undefined);
@@ -41,12 +60,11 @@ export function ContactSection({
         </Heading>
 
         <div className="space-y-3 text-sm text-muted-foreground">
-          {projectContext ? (
-            <p className="rounded-[var(--ds-radius-md)] border border-border bg-muted/35 px-3 py-2 text-foreground">
-              I&apos;m interested in discussing:{" "}
-              <span className="font-medium">{projectContext.name}</span>
-            </p>
-          ) : null}
+          {/* null fallback: the banner is ?project= context only; shipping
+              "Loading page" here would leave a visible placeholder in place. */}
+          <Suspense fallback={null}>
+            <ProjectContextBanner />
+          </Suspense>
           {site.location ? <p>Location: {site.location}</p> : null}
           {emailLabel && emailHref ? (
             <p>
@@ -57,7 +75,10 @@ export function ContactSection({
           {site.phone ? (
             <p>
               Phone:{" "}
-              <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-underline hover:text-foreground">
+              <a
+                href={`tel:${site.phone.replace(/\s/g, "")}`}
+                className="link-underline hover:text-foreground"
+              >
                 {site.phone}
               </a>
             </p>

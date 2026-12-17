@@ -34,3 +34,27 @@ export function absoluteUrl(path = "", baseUrl?: string): string {
   if (normalizedPath === "/") return normalizedBase;
   return `${normalizedBase}${normalizedPath}`;
 }
+
+/**
+ * Base path for the current deployment ("" for Vercel/root hosting,
+ * "/myportfolio" on GitHub Pages).
+ *
+ * Next.js only auto-prefixes route links (`next/link`) and `next/image`.
+ * Public-asset URLs used in raw `<a>`/`<img>` tags (resume PDF, og image)
+ * must be prefixed manually — use this helper so they stay basePath-aware.
+ *
+ * Driven by NEXT_PUBLIC_BASE_PATH, which the GitHub Pages workflow sets to
+ * match the basePath inferred in `next.config.ts`.
+ */
+export function getBasePath(): string {
+  const raw = process.env.NEXT_PUBLIC_BASE_PATH?.trim() ?? "";
+  if (!raw) return "";
+  return raw === "/" ? "" : raw.endsWith("/") ? raw.slice(0, -1) : raw;
+}
+
+/** Prefix a site-rooted public asset path with the deployment base path. */
+export function absoluteAssetPath(path: string): string {
+  const base = getBasePath();
+  if (!base) return path;
+  return path.startsWith("/") ? `${base}${path}` : `${base}/${path}`;
+}

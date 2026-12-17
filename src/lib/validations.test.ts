@@ -6,8 +6,6 @@ describe("validateContactForm", () => {
   const validPayload = {
     name: "Alex Developer",
     email: "alex@example.com",
-    projectType: "ai-llm",
-    budgetRange: "2k-5k",
     message: "A".repeat(CONTACT_MESSAGE_MIN_LENGTH),
   };
 
@@ -19,14 +17,38 @@ describe("validateContactForm", () => {
     }
   });
 
+  it("accepts optional company and budget fields", () => {
+    const result = validateContactForm({
+      ...validPayload,
+      company: "Acme Corp / PM",
+      budget: "2k-10k",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.company).toBe("Acme Corp / PM");
+      expect(result.data.budget).toBe("2k-10k");
+    }
+  });
+
+  it("omits empty optional fields from the payload", () => {
+    const result = validateContactForm({
+      ...validPayload,
+      company: "   ",
+      budget: "",
+    });
+    expect(result.success).toBe(true);
+    if (result.success) {
+      expect(result.data.company).toBeUndefined();
+      expect(result.data.budget).toBeUndefined();
+    }
+  });
+
   it("returns field errors when required fields are missing", () => {
     const result = validateContactForm({});
     expect(result.success).toBe(false);
     if (!result.success) {
       expect(result.errors.name).toBeDefined();
       expect(result.errors.email).toBeDefined();
-      expect(result.errors.projectType).toBeDefined();
-      expect(result.errors.budgetRange).toBeDefined();
       expect(result.errors.message).toBeDefined();
     }
   });
@@ -47,15 +69,14 @@ describe("validateContactForm", () => {
     }
   });
 
-  it("rejects unknown project types", () => {
-    const result = validateContactForm({
-      ...validPayload,
-      projectType: "invalid-type",
-    });
-    expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.errors.projectType).toBeDefined();
+  it("rejects unknown budget ranges but not valid ones", () => {
+    const bad = validateContactForm({ ...validPayload, budget: "invalid-range" });
+    expect(bad.success).toBe(false);
+    if (!bad.success) {
+      expect(bad.errors.budget).toBeDefined();
     }
+    const good = validateContactForm({ ...validPayload, budget: "50k-plus" });
+    expect(good.success).toBe(true);
   });
 });
 

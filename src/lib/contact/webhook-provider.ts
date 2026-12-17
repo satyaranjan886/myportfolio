@@ -27,8 +27,8 @@ export function createWebhookContactProvider(options: {
         body: JSON.stringify({
           name: payload.name,
           email: payload.email,
-          projectType: payload.projectType,
-          budgetRange: payload.budgetRange,
+          company: payload.company ?? "",
+          budget: payload.budget ?? "",
           message: payload.message,
         }),
       });
@@ -43,7 +43,7 @@ export function createWebhookContactProvider(options: {
 
       return {
         ok: true,
-        message: "Thanks — your message was sent. I’ll get back to you soon.",
+        message: "Thanks — I'll reply within 24 hours.",
       };
     },
   };

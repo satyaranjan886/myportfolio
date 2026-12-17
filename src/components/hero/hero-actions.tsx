@@ -6,7 +6,7 @@ import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { buttonVariants } from "@/components/ui/button";
 import { SocialLink } from "@/components/ui/social-link";
 import { getSiteEmailHref } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { absoluteAssetPath, cn } from "@/lib/utils";
 import type { SocialLinks, SiteAvailability } from "@/types";
 
 export function HeroActions({
@@ -23,6 +23,11 @@ export function HeroActions({
   const emailHref = getSiteEmailHref();
   const hasSocial = Boolean(social.github || social.linkedin || emailHref);
   const contactLabel = availability.isAvailable ? "Start a project" : "Get in touch";
+  // Public-asset <a> tags are not auto-prefixed with the deployment base
+  // path (GitHub Pages), so resolve it explicitly to stay basePath-aware.
+  const resolvedResumePath = resumePath
+    ? absoluteAssetPath(resumePath)
+    : undefined;
 
   return (
     <div className={cn("space-y-5", className)}>
@@ -43,10 +48,13 @@ export function HeroActions({
         >
           {contactLabel}
         </Link>
-        {resumePath ? (
+        {resolvedResumePath ? (
           <a
-            href={resumePath}
-            download
+            href={resolvedResumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Download Satyaranjan Swain's resume (PDF)"
+            download="Satyaranjan_Swain_Resume.pdf"
             className={buttonVariants({
               variant: "ghost",
               size: "lg",

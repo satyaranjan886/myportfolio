@@ -35,21 +35,12 @@ export const FOOTER_CONNECT_NAV: NavItem[] = [
   { href: "/services", label: "Services" },
 ];
 
-export const CONTACT_PROJECT_TYPES = [
-  { value: "ai-llm", label: "AI / LLM" },
-  { value: "backend", label: "Backend" },
-  { value: "saas", label: "SaaS" },
-  { value: "full-stack", label: "Full-Stack" },
-  { value: "mobile", label: "Mobile" },
-  { value: "other", label: "Other" },
-] as const;
-
+/** Optional "Estimated budget" buckets for the /contact form. */
 export const CONTACT_BUDGET_RANGES = [
-  { value: "undecided", label: "Not sure yet" },
-  { value: "under-2k", label: "Under $2k" },
-  { value: "2k-5k", label: "$2k – $5k" },
-  { value: "5k-10k", label: "$5k – $10k" },
-  { value: "10k-plus", label: "$10k+" },
+  { value: "under-2k", label: "< $2k" },
+  { value: "2k-10k", label: "$2k – $10k" },
+  { value: "10k-50k", label: "$10k – $50k" },
+  { value: "50k-plus", label: "$50k+" },
 ] as const;
 
 export const CONTACT_MESSAGE_MIN_LENGTH = 20;
