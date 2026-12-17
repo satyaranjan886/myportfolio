@@ -2,106 +2,95 @@
 
 @keyframes mobile-nav-in {
   from {
-    transform: translateX(100%);
+    transform: translateY(-12px);
+    opacity: 0;
   }
   to {
-    transform: translateX(0);
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Design system tokens — "Signal Graph"
-  Cool graphite surfaces + restrained teal accent.
-  Light and dark are first-class; .light / .dark override system preference.
+  Design system tokens — "Ink & Signal"
+  Editorial minimal: deep-ink dark theme (the primary mood) with ONE
+  restrained electric-teal accent. Light stays first-class via
+  .light / system-preference; .dark / .light classes override.
+  Hairline borders, no gradients, no glassmorphism.
 */
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  --background: oklch(0.985 0.004 250);
-  --foreground: oklch(0.22 0.02 255);
-  --muted: oklch(0.96 0.006 250);
-  --muted-foreground: oklch(0.48 0.02 255);
-  --card: oklch(0.995 0.002 250);
-  --card-foreground: oklch(0.22 0.02 255);
-  --border: oklch(0.9 0.01 250);
-  --input: oklch(0.9 0.01 250);
-  --accent: oklch(0.55 0.1 195);
-  --accent-foreground: oklch(0.99 0.01 195);
-  --accent-soft: oklch(0.94 0.03 195);
-  --success: oklch(0.55 0.12 155);
-  --success-foreground: oklch(0.98 0.01 155);
-  --destructive: oklch(0.55 0.18 25);
-  --destructive-foreground: oklch(0.99 0.01 25);
-  --ring: oklch(0.55 0.1 195);
-  --shadow-color: oklch(0.35 0.02 255 / 0.08);
+  /* Deep-ink base (#0B0F14–#0E1116 range) — the site's primary mood */
+  --background: oklch(0.15 0.012 255);
+  --foreground: oklch(0.935 0.012 240);
+  --muted: oklch(0.195 0.013 255);
+  --muted-foreground: oklch(0.68 0.01 250);
+  --card: oklch(0.185 0.013 255);
+  --card-foreground: oklch(0.935 0.012 240);
+  --border: oklch(0.29 0.012 255);
+  --input: oklch(0.28 0.012 255);
+  --accent: oklch(0.76 0.11 195);
+  --accent-foreground: oklch(0.15 0.02 195);
+  --accent-soft: oklch(0.24 0.06 195);
+  --success: oklch(0.75 0.12 160);
+  --success-foreground: oklch(0.18 0.02 160);
+  --destructive: oklch(0.7 0.15 25);
+  --destructive-foreground: oklch(0.18 0.02 25);
+  --ring: oklch(0.76 0.11 195);
+  --shadow-color: oklch(0 0 0 / 0.5);
 
   --ds-radius-sm: 0.375rem;
   --ds-radius-md: 0.5rem;
   --ds-radius-lg: 0.75rem;
 
-  --ds-section-sm: 3.5rem;
-  --ds-section-md: 5rem;
-  --ds-section-lg: 7rem;
+  --ds-section-sm: 4rem;
+  --ds-section-md: 6rem;
+  --ds-section-lg: 8rem;
 
-  --container-max: 72rem;
-  --header-height: 3.75rem;
+  /* Strict 3-level type scale */
+  --ds-type-display: clamp(2.5rem, 6vw, 4rem);
+  --ds-type-section: 1.75rem;
+  --ds-type-body: 1.0625rem;
+  --ds-tracking-display: -0.03em;
+
+  --container-max: 70rem;
+  --header-height: 4rem;
 }
 
 @media (max-width: 639px) {
   :root {
-    --ds-section-sm: 2.75rem;
-    --ds-section-md: 4rem;
-    --ds-section-lg: 5.5rem;
+    --ds-section-sm: 3rem;
+    --ds-section-md: 4.5rem;
+    --ds-section-lg: 6rem;
+    --ds-type-section: 1.5rem;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-
-    --background: oklch(0.16 0.015 255);
-    --foreground: oklch(0.93 0.01 250);
-    --muted: oklch(0.21 0.015 255);
-    --muted-foreground: oklch(0.7 0.015 250);
-    --card: oklch(0.19 0.015 255);
-    --card-foreground: oklch(0.93 0.01 250);
-    --border: oklch(0.3 0.015 255);
-    --input: oklch(0.3 0.015 255);
-    --accent: oklch(0.72 0.1 195);
-    --accent-foreground: oklch(0.18 0.02 195);
-    --accent-soft: oklch(0.28 0.04 195);
-    --success: oklch(0.72 0.12 155);
-    --success-foreground: oklch(0.18 0.02 155);
-    --destructive: oklch(0.7 0.15 25);
-    --destructive-foreground: oklch(0.18 0.02 25);
-    --ring: oklch(0.72 0.1 195);
-    --shadow-color: oklch(0 0 0 / 0.35);
-  }
-}
-
+/* Deep-ink dark tokens (#0B0F14 range) — applied on system-dark or .dark */
 html.dark {
   color-scheme: dark;
 
-  --background: oklch(0.16 0.015 255);
-  --foreground: oklch(0.93 0.01 250);
-  --muted: oklch(0.21 0.015 255);
-  --muted-foreground: oklch(0.7 0.015 250);
-  --card: oklch(0.19 0.015 255);
-  --card-foreground: oklch(0.93 0.01 250);
-  --border: oklch(0.3 0.015 255);
-  --input: oklch(0.3 0.015 255);
-  --accent: oklch(0.72 0.1 195);
-  --accent-foreground: oklch(0.18 0.02 195);
-  --accent-soft: oklch(0.28 0.04 195);
-  --success: oklch(0.72 0.12 155);
-  --success-foreground: oklch(0.18 0.02 155);
+  --background: oklch(0.15 0.012 255);
+  --foreground: oklch(0.935 0.012 240);
+  --muted: oklch(0.195 0.013 255);
+  --muted-foreground: oklch(0.68 0.01 250);
+  --card: oklch(0.185 0.013 255);
+  --card-foreground: oklch(0.935 0.012 240);
+  --border: oklch(0.29 0.012 255);
+  --input: oklch(0.28 0.012 255);
+  --accent: oklch(0.76 0.11 195);
+  --accent-foreground: oklch(0.15 0.02 195);
+  --accent-soft: oklch(0.24 0.06 195);
+  --success: oklch(0.75 0.12 160);
+  --success-foreground: oklch(0.18 0.02 160);
   --destructive: oklch(0.7 0.15 25);
   --destructive-foreground: oklch(0.18 0.02 25);
-  --ring: oklch(0.72 0.1 195);
-  --shadow-color: oklch(0 0 0 / 0.35);
+  --ring: oklch(0.76 0.11 195);
+  --shadow-color: oklch(0 0 0 / 0.5);
 }
 
 html.light {
@@ -115,14 +104,14 @@ html.light {
   --card-foreground: oklch(0.22 0.02 255);
   --border: oklch(0.9 0.01 250);
   --input: oklch(0.9 0.01 250);
-  --accent: oklch(0.55 0.1 195);
+  --accent: oklch(0.52 0.11 195);
   --accent-foreground: oklch(0.99 0.01 195);
-  --accent-soft: oklch(0.94 0.03 195);
+  --accent-soft: oklch(0.93 0.04 195);
   --success: oklch(0.55 0.12 155);
   --success-foreground: oklch(0.98 0.01 155);
   --destructive: oklch(0.55 0.18 25);
   --destructive-foreground: oklch(0.99 0.01 25);
-  --ring: oklch(0.55 0.1 195);
+  --ring: oklch(0.52 0.11 195);
   --shadow-color: oklch(0.35 0.02 255 / 0.08);
 }
 
@@ -155,6 +144,12 @@ html.light {
   --spacing-section-md: var(--ds-section-md);
   --spacing-section-lg: var(--ds-section-lg);
 
+  /* Strict 3-level type scale */
+  --text-display: var(--ds-type-display);
+  --text-section: var(--ds-type-section);
+  --text-body: var(--ds-type-body);
+  --tracking-display: var(--ds-tracking-display);
+
   --shadow-soft: 0 1px 2px var(--shadow-color), 0 8px 24px -12px var(--shadow-color);
   --shadow-lift: 0 1px 2px var(--shadow-color), 0 16px 40px -16px var(--shadow-color);
 }
@@ -173,8 +168,8 @@ html.light {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: var(--ds-type-body);
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
     min-width: 0;
@@ -219,6 +214,50 @@ html.light {
 }
 
 @layer utilities {
+  /* Editorial display heading — level 1 of the strict 3-level type scale */
+  .type-display {
+    font-size: var(--ds-type-display);
+    line-height: 1.05;
+    letter-spacing: var(--ds-tracking-display);
+    font-weight: 600;
+  }
+
+  .type-section {
+    font-size: var(--ds-type-section);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  /* Prose measure — apply where paragraphs should stay readable (~65ch) */
+  .prose-measure {
+    max-width: 65ch;
+  }
+
+  /* Mono eyebrow / technical label (level: accent, eyebrows, tags) */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .eyebrow-accent {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Hairline section separator */
+  .hairline {
+    border-top: 1px solid var(--border);
+  }
+
   .link-underline {
     text-decoration: none;
     background-image: linear-gradient(currentColor, currentColor);
@@ -276,12 +315,13 @@ html.light {
     }
   }
 
+  /* Scroll reveal — fade + 10px shift, ~360ms, once, off under reduced motion */
   .scroll-reveal {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(10px);
     transition:
-      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .scroll-reveal-visible {

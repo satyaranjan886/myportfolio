@@ -13,7 +13,7 @@ export function AboutFocusCard({
   return (
     <Card interactive className={cn("h-full", className)}>
       <CardHeader>
-        <h3 className="text-lg font-semibold tracking-tight">{area.title}</h3>
+        <h2 className="text-lg font-semibold tracking-tight">{area.title}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {area.description}
         </p>

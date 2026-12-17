@@ -1,9 +1,8 @@
 import Link from "next/link";
+import { ScrollReveal } from "@/components/animations";
 import { MainContent } from "@/components/layout/main-content";
-import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { buttonVariants } from "@/components/ui/button";
 import { getAllCaseStudies } from "@/content/case-studies";
 import { getCaseStudiesPageHeading } from "@/content/sections";
 import { getProjectBySlug } from "@/content/projects";
@@ -21,7 +20,7 @@ export default function CaseStudiesPage() {
 
   return (
     <MainContent className="py-[var(--ds-section-sm)]">
-      <Container className="space-y-8">
+      <Container className="space-y-10">
         <Heading
           as="h1"
           eyebrow={heading.eyebrow}
@@ -30,8 +29,8 @@ export default function CaseStudiesPage() {
           {heading.title}
         </Heading>
 
-        <ul className="grid gap-4">
-          {studies.map((study) => {
+        <ul className="grid gap-px overflow-hidden rounded-[var(--ds-radius-lg)] border border-border bg-border sm:grid-cols-2">
+          {studies.map((study, i) => {
             const project = getProjectBySlug(study.projectSlug);
             const isSample =
               study.contentStatus === "PROJECT_CONTENT_TODO" ||
@@ -39,39 +38,50 @@ export default function CaseStudiesPage() {
                 ? project.status === "example" ||
                   isContentTodo(project.contentStatus)
                 : true);
+            const isNda = project?.access.type === "nda";
+            const year = project?.shortDescription.match(/\b(19|20)\d{2}\b/)?.[0] ?? "";
 
             return (
-              <li
-                key={study.slug}
-                className="rounded-[var(--ds-radius-lg)] border border-border bg-card p-5 shadow-[var(--shadow-soft)]"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  {project ? <Badge variant="muted">{project.type}</Badge> : null}
-                  {isSample ? (
-                    <Badge variant="accent">Editable sample</Badge>
-                  ) : null}
-                </div>
-                <h2 className="mt-3 text-xl font-semibold tracking-tight">
-                  <Link
-                    href={`/projects/${study.projectSlug}`}
-                    className="rounded-sm transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {study.title}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {study.summary}
-                </p>
-                <Link
-                  href={`/projects/${study.projectSlug}`}
-                  className={buttonVariants({
-                    variant: "ghost",
-                    size: "sm",
-                    className: "mt-4 px-0",
-                  })}
-                >
-                  Read case study
-                </Link>
+              <li key={study.slug} className="bg-card">
+                <ScrollReveal delayMs={Math.min(i * 60, 180)}>
+                  {/* No nested <a>: the title is the link (HTML forbids
+                      <a> inside <a>; nesting broke hydration + LCP). */}
+                  <div className="group h-full p-6 transition-colors duration-200 hover:bg-muted/40 sm:p-8">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="eyebrow">
+                        {project?.type ?? "Case study"}
+                        {year ? ` · ${year}` : ""}
+                      </p>
+                      {isNda ? <span className="eyebrow">Client work — NDA</span> : null}
+                    </div>
+
+                    <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                      <Link
+                        href={`/projects/${study.projectSlug}`}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {study.title}
+                      </Link>
+                    </h2>
+
+                    <p className="mt-3 text-base leading-relaxed text-muted-foreground prose-measure">
+                      {study.summary}
+                    </p>
+
+                    <Link
+                      href={`/projects/${study.projectSlug}`}
+                      className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-accent"
+                    >
+                      Read case study
+                      <span
+                        aria-hidden
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </div>
+                </ScrollReveal>
               </li>
             );
           })}

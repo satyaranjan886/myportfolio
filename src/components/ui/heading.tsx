@@ -3,10 +3,12 @@ import { cn } from "@/lib/utils";
 type HeadingLevel = "h1" | "h2" | "h3" | "h4";
 
 const levelClasses: Record<HeadingLevel, string> = {
-  h1: "text-2xl font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl",
-  h2: "text-xl font-semibold tracking-tight text-balance sm:text-3xl",
-  h3: "text-lg font-semibold tracking-tight sm:text-xl",
-  h4: "text-base font-semibold tracking-tight sm:text-lg",
+  // H1 — display level of the 3-type scale
+  h1: "type-display text-balance text-foreground",
+  // H2 — section level
+  h2: "type-section text-balance text-foreground",
+  h3: "text-lg font-semibold tracking-tight text-balance text-foreground sm:text-xl",
+  h4: "text-base font-semibold tracking-tight text-balance text-foreground sm:text-lg",
 };
 
 export type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & {
@@ -26,17 +28,13 @@ export function Heading({
   const Tag = as;
 
   return (
-    <div className={cn("space-y-3", className)}>
-      {eyebrow ? (
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-          {eyebrow}
-        </p>
-      ) : null}
+    <div className={cn("space-y-4", className)}>
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <Tag className={levelClasses[as]} {...props}>
         {children}
       </Tag>
       {description ? (
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <p className="max-w-2xl text-body leading-relaxed text-muted-foreground prose-measure">
           {description}
         </p>
       ) : null}

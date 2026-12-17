@@ -78,9 +78,9 @@ export function MobileNav({
         aria-modal="true"
         aria-label="Mobile navigation"
         className={cn(
-          "absolute inset-y-0 right-0 flex w-[min(100%,20rem)] flex-col border-l border-border bg-background shadow-[var(--shadow-lift)] pb-[env(safe-area-inset-bottom)] translate-x-0",
+          "absolute inset-x-0 top-[var(--header-height)] flex flex-col border-b border-border bg-background shadow-[var(--shadow-lift)] pb-[env(safe-area-inset-bottom)] max-h-[calc(100dvh-var(--header-height))] overflow-y-auto",
           !reduceMotion &&
-            "animate-[mobile-nav-in_200ms_ease-out] motion-reduce:animate-none",
+            "animate-[mobile-nav-in_220ms_ease-out] motion-reduce:animate-none",
         )}
       >
         <div className="flex h-[var(--header-height)] items-center justify-between border-b border-border px-4">

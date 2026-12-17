@@ -14,10 +14,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * Reads ?project= so the page can greet a visitor arriving from a project
- * page. Isolated in its own <Suspense> boundary: useSearchParams forces
- * client rendering, and without a boundary the whole /contact route would
- * ship as the route-level loading shell ("Loading page") in the static
- * export — no H1, no form in the initial HTML.
+ * page. Isolated in its own <Suspense> boundary with a null fallback:
+ * useSearchParams forces client rendering, and without the boundary the
+ * whole /contact route ships as the loading shell in the static export —
+ * no H1, no form in the initial HTML.
  */
 function ProjectContextBanner() {
   const searchParams = useSearchParams();

@@ -38,13 +38,13 @@ export function ProjectHeader({ project }: { project: Project }) {
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="type-display text-foreground">
             {project.name}
           </h1>
           {project.access.type === "nda" ? (
             <Badge variant="accent">
               <Lock className="mr-1 h-3.5 w-3.5" aria-hidden />
-              NDA Protected
+              Client work — NDA
             </Badge>
           ) : null}
         </div>

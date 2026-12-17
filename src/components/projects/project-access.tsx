@@ -108,7 +108,7 @@ export function ProjectAccess({ project }: { project: Project }) {
             ) : (
               <ShieldCheck className="mr-1 h-3.5 w-3.5" aria-hidden />
             )}
-            {isNda ? "NDA Protected" : "Private Project"}
+            {isNda ? "Client work — NDA" : "Private Project"}
           </Badge>
           <p className="text-sm leading-relaxed text-muted-foreground">{message}</p>
         </CardHeader>

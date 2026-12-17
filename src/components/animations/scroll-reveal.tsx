@@ -25,6 +25,12 @@ function getReducedMotionServerSnapshot() {
 
 /**
  * CSS scroll reveal — no Motion dependency. Keeps below-fold JS minimal.
+ *
+ * LCP-safe: SSR renders content VISIBLE (opacity 1). After mount, elements
+ * that start below the first viewport are hidden and revealed by an
+ * IntersectionObserver (once, fade + small shift). Above-the-fold
+ * elements are never gated on JS — so first paint and LCP are fast.
+ * Disabled entirely under prefers-reduced-motion.
  */
 export function ScrollReveal({
   children,
@@ -41,13 +47,24 @@ export function ScrollReveal({
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot,
   );
-  const [visible, setVisible] = useState(reduceMotion);
+  // Server + first paint: visible. Never block LCP on hydration.
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion) {
+      setVisible(true);
+      return;
+    }
 
     const node = ref.current;
     if (!node) return;
+
+    // Starts in the first viewport → keep it visible, nothing to observe.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.9) return;
+
+    // Below the fold: hide, then reveal on scroll (once).
+    setVisible(false);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -73,7 +90,7 @@ export function ScrollReveal({
         show && "scroll-reveal-visible",
         className,
       )}
-      style={reduceMotion ? undefined : { transitionDelay: `${delayMs}ms` }}
+      style={reduceMotion || !visible ? undefined : { transitionDelay: `${delayMs}ms` }}
     >
       {children}
     </div>

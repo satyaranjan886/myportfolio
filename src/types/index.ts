@@ -238,3 +238,78 @@ export interface NavItem {
   href: string;
   label: string;
 }
+
+/* ------------------------- Home page (data-driven) ------------------------- */
+
+export interface HomeMetric {
+  value: string;
+  label: string;
+}
+
+export interface CapabilityCluster {
+  label: string;
+  items: string[];
+}
+
+export interface HomeServiceTile {
+  id: string;
+  title: string;
+  blurb: string;
+  chips: string[];
+  icon: string;
+}
+
+export interface Testimonial {
+  quote: string;
+  role: string;
+}
+
+export interface HomeStep {
+  n: string;
+  title: string;
+  line: string;
+}
+
+export interface HomeContent {
+  hero: {
+    eyebrow: string;
+    name: string;
+    valueProp: string;
+    metrics: HomeMetric[];
+    primaryCta: { label: string; href: string };
+    secondaryCta: { label: string; href: string };
+  };
+  coreStack: {
+    label: string;
+    clusters: CapabilityCluster[];
+  };
+  featuredWork: {
+    label: string;
+    eyebrow: string;
+    description: string;
+    /** One-sentence outcome per featured project slug. */
+    outcomes: Record<string, string>;
+  };
+  services: {
+    label: string;
+    description: string;
+    linkLabel: string;
+    linkHref: string;
+    tiles: HomeServiceTile[];
+  };
+  proof: {
+    label: string;
+    description: string;
+    metrics: HomeMetric[];
+    testimonials: Testimonial[];
+  };
+  howIWork: {
+    label: string;
+    steps: HomeStep[];
+  };
+  contact: {
+    title: string;
+    line: string;
+    primary: { label: string; href: string };
+  };
+}

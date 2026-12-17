@@ -15,9 +15,9 @@ export function ServicesCta({ className }: { className?: string }) {
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl space-y-2">
-          <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
             {cta.title}
-          </h3>
+          </h2>
           <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
             {cta.description}
           </p>

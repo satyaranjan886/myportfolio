@@ -33,7 +33,7 @@ export function ServiceCard({
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--ds-radius-md)] border border-border bg-muted text-accent transition-transform duration-200 group-hover:scale-105">
           <Icon className="h-4 w-4" aria-hidden />
         </div>
-        <h3 className="text-lg font-semibold tracking-tight">{service.title}</h3>
+        <h2 className="text-lg font-semibold tracking-tight">{service.title}</h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {service.summary}
         </p>

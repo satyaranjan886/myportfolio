@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PUBLIC_ROUTES = [
-  { path: "/", heading: /fullstack engineer building production web applications/i },
+  { path: "/", heading: /satyaranjan swain/i },
   { path: "/about", heading: /fullstack engineering with python/i },
   { path: "/projects", heading: /work and case studies/i },
   { path: "/experience", heading: /professional timeline/i },

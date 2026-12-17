@@ -17,7 +17,6 @@ export { ScrollProgress } from "./scroll-progress";
 export { Section } from "./section";
 export { SocialLink } from "./social-link";
 export { TechBadge } from "./tech-badge";
-export { TechnologyStrip } from "./technology-strip";
 export { TextLink } from "./text-link";
 export { TimelineItem } from "./timeline-item";
 export { ToastProvider, useToast } from "./toast-provider";

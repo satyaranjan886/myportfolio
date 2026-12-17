@@ -16,12 +16,12 @@ export function SiteFooter() {
     (site.email !== "PROJECT_CONTENT_TODO" ? site.email : undefined);
 
   return (
-    <footer className="mt-auto border-t border-border bg-muted/25 print:hidden">
-      <Container className="grid gap-10 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.8fr))]">
+    <footer className="mt-auto border-t border-border print:hidden">
+      <Container className="grid gap-10 py-[var(--ds-section-sm)] sm:py-[var(--ds-section-md)] lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,0.8fr))]">
         <div className="space-y-4">
           <Link
             href="/"
-            className="link-underline inline-block text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
+            className="type-section inline-block text-foreground transition-colors hover:text-accent"
           >
             {displayName}
           </Link>
@@ -39,17 +39,15 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="space-y-3">
-          <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-            Navigate
-          </p>
+        <div className="space-y-4">
+          <p className="eyebrow">Navigate</p>
           <nav aria-label="Footer navigation">
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {PRIMARY_NAV.map((item) => (
                 <li key={item.href}>
                   <TextLink
                     href={item.href}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="min-h-9 inline-flex items-center text-muted-foreground hover:text-foreground"
                   >
                     {item.label}
                   </TextLink>
@@ -59,17 +57,15 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="space-y-3">
-          <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
-            Connect
-          </p>
+        <div className="space-y-4">
+          <p className="eyebrow">Connect</p>
           <nav aria-label="Footer connect">
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2.5 text-sm">
               {FOOTER_CONNECT_NAV.map((item) => (
                 <li key={item.href}>
                   <TextLink
                     href={item.href}
-                    className="text-muted-foreground hover:text-foreground"
+                    className="min-h-9 inline-flex items-center text-muted-foreground hover:text-foreground"
                   >
                     {item.label}
                   </TextLink>
@@ -90,7 +86,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-border">
-        <Container className="flex flex-col gap-3 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <p>
               © {year} {displayName}
@@ -104,7 +100,7 @@ export function SiteFooter() {
               </TextLink>
             ) : null}
           </div>
-          <p>Built with Next.js, TypeScript, and Tailwind CSS.</p>
+          <p>Built with Next.js &amp; TypeScript</p>
         </Container>
       </div>
     </footer>

@@ -25,7 +25,7 @@ test.describe("Projects", () => {
       page
         .getByRole("heading", { name: /project access/i })
         .locator("..")
-        .getByText(/nda protected/i)
+        .getByText(/client work — NDA/i)
         .first(),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: /project access/i })).toBeVisible();

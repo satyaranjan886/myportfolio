@@ -20,7 +20,7 @@ export function ConfidentialProjectVisual({
         <p className="font-mono text-xs tracking-[0.16em] text-muted-foreground uppercase">
           Confidential project
         </p>
-        <p className="text-sm font-medium text-foreground">NDA Protected</p>
+        <p className="text-sm font-medium text-foreground">Client work — NDA</p>
       </div>
       <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
         Client implementation details are intentionally not publicly disclosed.

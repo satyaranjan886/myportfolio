@@ -60,7 +60,7 @@ export function ProjectCard({
             {project.status}
           </Badge>
           {project.access.type === "nda" ? (
-            <Badge variant="accent">NDA Protected</Badge>
+            <Badge variant="accent">Client work — NDA</Badge>
           ) : null}
           {isSample ? <Badge variant="accent">Editable sample</Badge> : null}
         </div>

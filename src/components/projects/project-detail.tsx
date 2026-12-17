@@ -28,7 +28,7 @@ function DetailSection({
       <h2 id={id} className="text-xl font-semibold tracking-tight">
         {title}
       </h2>
-      <div className="space-y-3 text-muted-foreground">{children}</div>
+      <div className="prose-measure space-y-3 text-muted-foreground">{children}</div>
     </section>
   );
 }
