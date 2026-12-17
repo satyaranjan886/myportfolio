@@ -2,13 +2,11 @@ import { ResumeDocument } from "@/components/resume";
 import { MainContent } from "@/components/layout/main-content";
 import { Container } from "@/components/ui/container";
 import { Heading } from "@/components/ui/heading";
-import { site } from "@/content/site";
 import { getResumePageHeading } from "@/content/sections";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Resume",
-  description: site.summary,
   path: "/resume",
 });
 

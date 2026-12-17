@@ -5,8 +5,6 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Contact",
-  description:
-    "Start a project. Tell me the problem, constraints, and what done looks like — I reply within 24 hours.",
   path: "/contact",
 });
 

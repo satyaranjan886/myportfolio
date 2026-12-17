@@ -8,7 +8,6 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Experience",
-  description: "Professional experience and engineering roles.",
   path: "/experience",
 });
 

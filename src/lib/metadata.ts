@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getPageDescription } from "@/content/seo";
 import { site } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -53,7 +54,11 @@ export function createPageMetadata({
   const pageTitle = title
     ? site.seo.titleTemplate.replace("%s", title)
     : `${name} · ${site.title}`;
-  const pageDescription = description ?? site.seo.defaultDescription;
+  // Centralized, per-route descriptions live in src/content/seo.ts — the
+  // content model, so copy edits never touch page components. An explicit
+  // `description` argument still wins (e.g. project detail pages).
+  const pageDescription =
+    description ?? getPageDescription(path) ?? site.seo.defaultDescription;
   const url = absoluteUrl(path, getSiteUrl());
   const imageUrl = resolveOgImageUrl(ogImage);
 
@@ -80,7 +85,9 @@ export function createPageMetadata({
       };
 
   if (imageUrl) {
-    openGraph.images = [{ url: imageUrl, alt: pageTitle }];
+    openGraph.images = [
+      { url: imageUrl, alt: site.seo.ogImageAlt ?? pageTitle },
+    ];
   }
 
   return {

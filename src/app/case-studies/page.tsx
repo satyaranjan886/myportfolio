@@ -12,7 +12,6 @@ import { isContentTodo } from "@/lib/utils";
 
 export const metadata = createPageMetadata({
   title: "Case Studies",
-  description: "Engineering case studies and project deep dives.",
   path: "/case-studies",
 });
 

@@ -30,7 +30,11 @@ export const site: SiteConfig = {
     titleTemplate: "%s · Satyaranjan Swain",
     defaultDescription:
       "Portfolio of Satyaranjan Swain — Fullstack Engineer with 6 years of experience in Python, React, REST APIs, cloud infrastructure, and AI-powered applications.",
-    ogImage: "/og/default.svg",
+    // 1200×630 PNG — LinkedIn/X/crawlers do not render the old SVG.
+    // Regenerate with: npm run generate:og (deterministic, committed fonts).
+    ogImage: "/og/og.png",
+    ogImageAlt:
+      "Satyaranjan Swain — Fullstack Engineer. Python, AI, and SaaS in production; Django, FastAPI, React, AWS.",
   },
   currentlyBuilding: [
     {

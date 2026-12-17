@@ -1,0 +1,30 @@
+# Satyaranjan Swain
+
+> Fullstack engineer building production web applications with Python, React, and cloud-native backends. Results-driven engineer with 6 years of experience developing and maintaining robust web applications with Python and React, designing RESTful APIs, optimizing database interactions, and delivering AI-powered applications on cloud infrastructure (AWS, Azure, GCP).
+
+## What I help with
+
+- **AI / LLM Development** — Design and integrate LLM-powered features into real products with clear boundaries and reliable workflows. Includes AI integrations, RAG systems, AI agents, prompt engineering, and AI automation.
+- **Backend Development** — Build APIs and data layers that stay fast, observable, and maintainable as products grow. FastAPI, Django, REST APIs, PostgreSQL, Redis, and background processing.
+- **SaaS Development** — Ship SaaS foundations: tenancy, auth, dashboards, billing hooks, and admin workflows.
+- **Full-Stack Development** — Connect polished Next.js/React frontends to solid Python APIs and database architecture.
+- **Mobile Development** — Build cross-platform mobile experiences with Flutter when the product needs a native-feeling client.
+
+## Key pages
+
+- [Home](/myportfolio/): Hero, featured work, core stack, condensed services, open source, and contact.
+- [About](/myportfolio/about): Background, focus areas, and how I work.
+- [Projects](/myportfolio/projects): Filterable index of projects (AI, SaaS, Backend, Web, Mobile, Automation).
+- [Case Studies](/myportfolio/case-studies): Outcome-first write-ups of featured work.
+- [Experience](/myportfolio/experience): Professional timeline with roles and metrics.
+- [Services](/myportfolio/services): Capability-focused offerings and the engagement model.
+- [Resume](/myportfolio/resume): Full résumé, with the PDF at [/myportfolio/resume/resume.pdf](/myportfolio/resume/resume.pdf).
+- [Contact](/myportfolio/contact): Project inquiry form and email.
+
+## How to reach me
+
+- Email: satyaranjan8866@gmail.com
+- GitHub: https://github.com/satyaranjan886
+- LinkedIn: https://linkedin.com/in/satyaranjan-swain-964252142
+- Location: Gujarat, India
+- Response commitment: I reply within 24 hours.

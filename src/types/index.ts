@@ -36,6 +36,8 @@ export interface SiteSeo {
   titleTemplate: string;
   defaultDescription: string;
   ogImage?: string;
+  /** Descriptive alt for the og:image / twitter:image card. */
+  ogImageAlt?: string;
 }
 
 export interface CurrentlyBuildingItem {

@@ -4,8 +4,6 @@ import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
   title: "Services",
-  description:
-    "Freelance services for AI/LLM, backend, SaaS, full-stack, and mobile development.",
   path: "/services",
 });
 

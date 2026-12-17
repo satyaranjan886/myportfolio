@@ -15,7 +15,6 @@ const ProjectShowcase = dynamic(
 
 export const metadata = createPageMetadata({
   title: "Projects",
-  description: "Selected projects and technical case studies across AI, SaaS, and backend systems.",
   path: "/projects",
 });
 
