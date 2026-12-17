@@ -1,5 +1,8 @@
 import { MainContent } from "@/components/layout/main-content";
-import { ServicesSection } from "@/components/services";
+import {
+  ServicesSection,
+  WorkingWithMeSection,
+} from "@/components/services";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata = createPageMetadata({
@@ -14,8 +17,11 @@ export default function ServicesPage() {
         headingAs="h1"
         variant="page"
         showPageLink={false}
+        showCta={false}
         className="border-b-0"
       />
+      {/* Step 4d — engagement process + brief + response commitment. */}
+      <WorkingWithMeSection className="border-b-0" />
     </MainContent>
   );
 }

@@ -45,15 +45,20 @@ export const home: HomeContent = {
     eyebrow: "Selected projects",
     description:
       "Impact-first, from the production systems I've shipped. Client details under NDA.",
-    // One-sentence outcome per project. Verified ones use the 14% figure; the
-    // rest are placeholders to be filled with real results — do not invent.
+    // One-sentence outcomes, derived from the verified project narratives
+    // (src/content/projects/narratives.ts) — qualitative, no invented
+    // metrics. Swap any line for a supplied number when available.
     outcomes: {
-      "real-time-video-streaming-with-wowza-and-python": "{{OUTCOME_1}}",
-      "text-to-image-generator-using-generative-ai": "{{OUTCOME_2}}",
-      "machine-vault-security-management-system": "{{OUTCOME_3}}",
+      "real-time-video-streaming-with-wowza-and-python":
+        "Live and recorded streams now serve authenticated users in production on AWS — with recording, storage, and health monitoring built in.",
+      "text-to-image-generator-using-generative-ai":
+        "Prompt-to-image generation is live in production: FastAPI orchestrates Stable Diffusion and DALL·E with JWT auth and S3-backed storage.",
+      "machine-vault-security-management-system":
+        "A secure SaaS in production: encrypted vault data, role-based access, automated CI/CD to AWS and Azure, real-time monitoring.",
       "web-application-development-for-wind-turbine-performance-prediction":
-        "{{OUTCOME_4}}",
-      "ai-bill-system": "{{OUTCOME_5}}",
+        "In daily use for predicting turbine performance — model-driven analytics operators rely on for optimization.",
+      "ai-bill-system":
+        "Invoices are generated and optimized automatically: TensorFlow models over real billing data with payment-gateway integration.",
     },
   },
 

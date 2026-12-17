@@ -165,6 +165,25 @@ export interface Project {
   results?: string[];
   nextSteps?: string[];
   screenshots?: MediaAsset[];
+  /**
+   * Structured engineering narrative (Step 4 proof layer). Rendered as
+   * Context → Challenge → Approach → Outcome on the detail page.
+   * Edit in src/content/projects/narratives.ts.
+   */
+  narrative?: ProjectNarrative;
+  /** 2–3 sentence impact summary, outcome-first (case-studies index). */
+  caseStudySummary?: string;
+}
+
+export interface ProjectNarrative {
+  /** 2–3 sentences: what/why, role, team, duration. */
+  context: string;
+  /** The real technical constraint (no "Project scope:" boilerplate). */
+  challenge: string;
+  /** Architecture decisions, in the project's own tech vocabulary. */
+  approach: string;
+  /** Metric if supplied, else a concrete qualitative result. */
+  outcome: string;
 }
 
 export interface CaseStudy {
@@ -194,6 +213,22 @@ export interface Service {
   summary: string;
   offerings: string[];
   icon?: string;
+}
+
+/**
+ * "Working with me" block on /services (Step 4d) — engagement process,
+ * what a good brief includes, and the response-time commitment.
+ * Edit in src/content/services/index.ts (workingWithMe).
+ */
+export interface WorkingWithMe {
+  title: string;
+  introduction: string;
+  /** Discovery → scope → build → handoff, one line each. */
+  process: Array<{ step: string; line: string }>;
+  /** What a good brief includes. */
+  brief: string[];
+  /** Response-time commitment. */
+  responseCommitment: string;
 }
 
 /**

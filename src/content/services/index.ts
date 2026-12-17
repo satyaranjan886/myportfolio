@@ -1,4 +1,4 @@
-import type { Service } from "@/types";
+import type { Service, WorkingWithMe } from "@/types";
 
 /**
  * Freelance / consulting services.
@@ -78,4 +78,44 @@ export function getAllServices(): Service[] {
 
 export function getServiceById(id: string): Service | undefined {
   return services.find((service) => service.id === id);
+}
+
+/**
+ * Step 4d — "Working with me": how an engagement runs, what makes a
+ * good brief, and the response commitment. Edit copy here.
+ */
+export const workingWithMe: WorkingWithMe = {
+  title: "Working with me",
+  introduction:
+    "Every engagement runs the same way: understand the problem first, scope it clearly, build it well, and hand off something your team can operate. No surprises, no overpromised outcomes.",
+  process: [
+    {
+      step: "Discover",
+      line: "A short call or written brief: the problem, your constraints, and what done looks like.",
+    },
+    {
+      step: "Scope",
+      line: "A concrete plan — architecture, milestones, and where risk lives — before any building starts.",
+    },
+    {
+      step: "Build",
+      line: "Incremental, reviewable delivery: you see working software early and often, not at the end.",
+    },
+    {
+      step: "Handoff",
+      line: "Documentation and a clean codebase your team can run and extend after I'm gone.",
+    },
+  ],
+  brief: [
+    "The problem — what's broken, missing, or slow today.",
+    "Constraints — timeline, budget range, and any fixed technical choices.",
+    "What done looks like — the measurable or observable outcome you're aiming for.",
+    "Context — who uses it, what it's integrated with, and what you've tried.",
+  ],
+  responseCommitment:
+    "I reply to every inquiry within 24 hours with the best next step — a scoping call, a written plan, or a direct no if it's not a fit.",
+};
+
+export function getWorkingWithMe(): WorkingWithMe {
+  return workingWithMe;
 }

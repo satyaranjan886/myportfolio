@@ -8,7 +8,9 @@ export const caseStudies: CaseStudy[] = getFeaturedProjects().map((project) => (
   slug: project.slug,
   projectSlug: project.slug,
   title: project.name,
-  summary: project.shortDescription,
+  // Outcome-first impact summary (narratives.ts); fall back to the
+  // data-driven shortDescription when none is authored yet.
+  summary: project.caseStudySummary ?? project.shortDescription,
   contentStatus: "final" as const,
 }));
 

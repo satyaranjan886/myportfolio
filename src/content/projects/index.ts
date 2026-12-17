@@ -4,6 +4,7 @@ import {
   resumeProjects,
   type ResumeProjectSource,
 } from "@/content/projects/resume-projects";
+import { getProjectNarrativeContent } from "@/content/projects/narratives";
 
 const NDA_ACCESS_MESSAGE =
   "This project was developed for a private client and is covered by a confidentiality agreement (NDA). Source code, production URLs, screenshots, and client-specific details cannot be publicly shared.";
@@ -65,12 +66,18 @@ function buildGeneralizedArchitecture(technologies: string[]): ArchitectureNode[
 function mapResumeProject(source: ResumeProjectSource): Project {
   const shortDescription = `${source.role} (${source.duration}). Built with ${source.technologies.slice(0, 4).join(", ")}${source.technologies.length > 4 ? ", and more" : ""}.`;
 
+  // Step 4 proof layer: structured narrative + outcome-first case-study
+  // summary, both editable in src/content/projects/narratives.ts.
+  const narrativeContent = getProjectNarrativeContent(source.slug);
+
   return {
     slug: source.slug,
     name: source.name,
     shortDescription,
     role: source.role,
-    problem: `Project scope: ${source.name} — ${source.duration}.`,
+    // `problem` stays as a data slot (never rendered as "Project scope:"
+    // boilerplate) — the narrative carries the real context/challenge.
+    problem: source.responsibilities[0] ?? "",
     solution: source.responsibilities[0],
     features: source.responsibilities,
     contributions: source.responsibilities,
@@ -92,9 +99,12 @@ function mapResumeProject(source: ResumeProjectSource): Project {
     },
     featured: source.featured,
     contentStatus: "final",
-    overview: `${source.name}. Duration: ${source.duration}. Role: ${source.role}.`,
+    overview: narrativeContent?.narrative.context ??
+      `${source.name}. Duration: ${source.duration}. Role: ${source.role}.`,
     implementation: source.responsibilities.join(" "),
     architecture: buildGeneralizedArchitecture(source.technologies),
+    narrative: narrativeContent?.narrative,
+    caseStudySummary: narrativeContent?.caseStudySummary,
   };
 }
 

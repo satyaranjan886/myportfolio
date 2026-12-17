@@ -53,8 +53,38 @@ function ListBlock({ items }: { items?: string[] }) {
   );
 }
 
+/**
+ * Step 4 proof layer — the structured engineering narrative:
+ * Context → Challenge → Approach → Outcome. Rendered in place of the
+ * legacy boilerplate Problem/Solution sections.
+ */
+function NarrativeSection({ project }: { project: Project }) {
+  const n = project.narrative;
+  if (!n) return null;
+
+  const parts = [
+    { id: "context", title: "Context", body: n.context },
+    { id: "challenge", title: "Challenge", body: n.challenge },
+    { id: "approach", title: "Approach", body: n.approach },
+    { id: "outcome", title: "Outcome", body: n.outcome },
+  ].filter((part) => part.body && !isPlaceholderCopy(part.body));
+
+  if (parts.length === 0) return null;
+
+  return (
+    <>
+      {parts.map((part) => (
+        <DetailSection key={part.id} id={part.id} title={part.title}>
+          <TextBlock value={part.body} />
+        </DetailSection>
+      ))}
+    </>
+  );
+}
+
 export function ProjectDetail({ project }: { project: Project }) {
   const overview = project.overview ?? project.shortDescription;
+  const hasNarrative = Boolean(project.narrative);
   const results = filterDisplayList(project.results);
   const nextSteps = filterDisplayList(project.nextSteps);
   const challenges = filterDisplayList(project.challenges);
@@ -65,26 +95,34 @@ export function ProjectDetail({ project }: { project: Project }) {
     <article className="space-y-10">
       <ProjectHeader project={project} />
 
-      {!isPlaceholderCopy(overview) ? (
+      {/* Narrative projects: Context replaces the old "Project Overview". */}
+      {!hasNarrative && !isPlaceholderCopy(overview) ? (
         <DetailSection id="overview" title="Project Overview">
           <TextBlock value={overview} />
         </DetailSection>
       ) : null}
 
-      <DetailSection id="problem" title="Problem">
-        <TextBlock value={project.problem} />
-      </DetailSection>
+      {hasNarrative ? <NarrativeSection project={project} /> : null}
 
-      {!isPlaceholderCopy(project.solution) ? (
-        <DetailSection id="solution" title="Solution">
-          <TextBlock value={project.solution} />
-        </DetailSection>
-      ) : null}
+      {/* Legacy sections only when no authored narrative exists */}
+      {!hasNarrative ? (
+        <>
+          <DetailSection id="problem" title="Problem">
+            <TextBlock value={project.problem} />
+          </DetailSection>
 
-      {features.length > 0 ? (
-        <DetailSection id="features" title="Features">
-          <ListBlock items={features} />
-        </DetailSection>
+          {!isPlaceholderCopy(project.solution) ? (
+            <DetailSection id="solution" title="Solution">
+              <TextBlock value={project.solution} />
+            </DetailSection>
+          ) : null}
+
+          {features.length > 0 ? (
+            <DetailSection id="features" title="Features">
+              <ListBlock items={features} />
+            </DetailSection>
+          ) : null}
+        </>
       ) : null}
 
       {project.architecture && project.architecture.length > 0 ? (
@@ -103,7 +141,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </ul>
       </DetailSection>
 
-      {!isPlaceholderCopy(project.implementation) ? (
+      {!hasNarrative && !isPlaceholderCopy(project.implementation) ? (
         <DetailSection id="implementation" title="Implementation">
           <TextBlock value={project.implementation} />
         </DetailSection>
