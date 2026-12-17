@@ -44,7 +44,7 @@ export function TimelineItem({ item, className }: TimelineItemProps) {
 
       <div className="space-y-4 pb-2">
         <header className="space-y-1">
-          <h3 className="text-lg font-semibold tracking-tight">{item.role}</h3>
+          <h2 className="text-lg font-semibold tracking-tight">{item.role}</h2>
           <p className="text-sm text-muted-foreground">
             <span className="font-medium text-foreground/90">{item.company}</span>
             {item.location ? (
@@ -65,9 +65,9 @@ export function TimelineItem({ item, className }: TimelineItemProps) {
 
         {item.accomplishments.length > 0 ? (
           <div className="space-y-2">
-            <h4 className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
+            <h3 className="font-mono text-xs tracking-[0.14em] text-muted-foreground uppercase">
               Key accomplishments
-            </h4>
+            </h3>
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted-foreground">
               {item.accomplishments.map((accomplishment) => (
                 <li key={accomplishment}>{accomplishment}</li>

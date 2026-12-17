@@ -64,11 +64,11 @@ export function ProjectCard({
           ) : null}
           {isSample ? <Badge variant="accent">Editable sample</Badge> : null}
         </div>
-        <h3 className="text-lg font-semibold tracking-tight">
+        <h2 className="text-lg font-semibold tracking-tight">
           <TextLink href={detailHref} className="text-foreground hover:text-accent">
             {project.name}
           </TextLink>
-        </h3>
+        </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {project.shortDescription}
         </p>

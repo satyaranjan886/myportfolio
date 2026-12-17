@@ -56,11 +56,13 @@ function ArchitectureNodeCard({
         </span>
       </button>
 
+      {/* No opacity dimming on the description: 70% opacity dropped the
+          contrast ratio below the AA threshold (muted-foreground on card). */}
       <p
         id={`arch-desc-${node.id}`}
         className={cn(
-          "text-sm leading-relaxed text-muted-foreground transition-opacity",
-          isActive ? "opacity-100" : "opacity-70",
+          "text-sm leading-relaxed transition-colors",
+          isActive ? "text-foreground" : "text-muted-foreground",
         )}
       >
         {node.description}
