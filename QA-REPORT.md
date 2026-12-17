@@ -18,16 +18,22 @@ served under `/myportfolio` like GitHub Pages does.
 | 8 | Search-engine sanity: every sitemap URL reachable with 200; GSC property + 3 URLs to watch | **PASS** | all 20 sitemap URLs 200 (see row 1). GSC: create a **URL-prefix** property `https://satyaranjan886.github.io/myportfolio/`. Monitor: `https://satyaranjan886.github.io/myportfolio/`, `.../myportfolio/projects/`, `.../myportfolio/contact/` (indexing status + the llms.txt and og.png fetches in the Page Indexing / Enhancements reports) |
 | 9 | Remaining `{{PLACEHOLDER}}` tokens in built output | **PASS** (by design) | see list below — these are the pre-go-live items you must supply |
 
-## Open placeholders (must supply before go-live)
+## Open placeholders — resolved
 
-All remaining tokens are on the **home page** only, in the hero 3-metric
-line and the proof-band metrics strip — deliberately marked, never invented:
+Per the no-fabrication rule, unsupplied metric/testimonial lines were
+**deleted** from `src/content/home.ts` (raw `{{…}}` tokens must never
+reach visitors) and both render sites now carry a guard that filters out
+any value still containing `{{` — so re-adding a slot without real data
+can't leak to the page. Verified: the built output contains **zero**
+`{{…}}` tokens.
 
-| Token | Where | What to supply |
-|-------|-------|----------------|
-| `{{METRIC_3}}` + `{{METRIC_3_LABEL}}` | hero metrics strip + proof band (3rd metric) | one more verified metric (e.g. "2M+ req/mo", "12 projects shipped") — edit `src/content/home.ts` (`home.hero.metrics[2]` and `home.proof.metrics[2]`) |
-| `{{TESTIMONIAL_1}}`/`{{ROLE_1}}`, `{{TESTIMONIAL_2}}`/`{{ROLE_2}}` | proof band (rendered only once filled — the band quietly shows the "quotes coming" state until then) | 1–2 real quotes with the person's role — edit `home.proof.testimonials` |
-| `{{METRIC_1}}`, `{{METRIC_2}}`, `{{METRIC_3}}`, `{{TESTIMONIAL_1..3}}`, `{{OUTCOME_1..5}}`, `{{CLIENT_QUOTE_1}}`, `{{API_ENDPOINT}}`, `{{LINKEDIN_URL}}` | **none of these appear in the built output anymore** — they were consumed: OUTCOME lines were replaced with verified qualitative outcomes (from the project narratives); LinkedIn is sourced from `resume-profile.ts`; the API endpoint override is the documented alternative in `src/lib/config.ts`; METRIC_1/2 slots were filled with the verified "6 yrs" and "14%" | only METRIC_3 and the 2 testimonials remain as live tokens |
+To add them back when you have real data:
+- **Third hero metric** — append to `home.hero.metrics` in
+  `src/content/home.ts` (e.g. `{ value: "12", label: "projects shipped" }`,
+  only if true).
+- **Testimonials** — append to `home.proof.testimonials` as
+  `{ quote, role }`; the proof band shows them the moment they exist, and
+  until then it shows the honest "no invented stats" copy.
 
 Also to configure (not content, delivery): `FORMSPREE_FORM_ID` in
 `src/lib/config.ts` (currently `YOUR_FORM_ID`, so the form falls back to a

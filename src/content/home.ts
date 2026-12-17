@@ -4,20 +4,21 @@ import type { HomeContent } from "@/types";
  * Home-page content — edit here, not in components.
  *
  * Verified metrics only: "6 yrs in production" and the "14% efficiency gain"
- * (Itaims role) are the only confirmed numbers. Anything unknown is a
- * clearly-marked {{PLACEHOLDER}} to be replaced with real data — never invent
- * a number, client, or quote.
+ * (Itaims role) are the only confirmed numbers. Per the no-fabrication rule,
+ * lines without supplied data are DELETED rather than shown as placeholders.
+ * To add a third metric later, append a real one to hero.metrics /
+ * proof.metrics below (a render guard drops any value still containing
+ * "{{", so tokens can never reach visitors).
  */
 export const home: HomeContent = {
   hero: {
     eyebrow: "OPEN FOR SELECT FREELANCE PROJECTS — 2026",
     name: "Satyaranjan Swain",
     valueProp: "I build production AI and web systems in Python & React.",
-    // Verified: 6 years; 14% efficiency gain (Itaims). Third is a placeholder.
+    // Verified: 6 years; 14% efficiency gain (Itaims).
     metrics: [
       { value: "6 yrs", label: "in production" },
       { value: "14%", label: "efficiency gain at Itaims" },
-      { value: "{{METRIC_3}}", label: "{{METRIC_3_LABEL}}" },
     ],
     primaryCta: { label: "Start a project", href: "/contact" },
     secondaryCta: { label: "Download résumé", href: "/resume/resume.pdf" },
@@ -115,17 +116,17 @@ export const home: HomeContent = {
 
   proof: {
     label: "Proof",
+    // Honest copy — the numbers above are verified from shipped work; no
+    // invented stats. Add real testimonials here when you have them.
     description:
-      "What clients and team leads say. Quotes below are placeholders until supplied.",
+      "These numbers come from shipped, production work — no invented stats. Client and team quotes will appear here once supplied.",
     metrics: [
       { value: "6", label: "years in production" },
       { value: "14%", label: "efficiency gain (Itaims)" },
-      { value: "{{METRIC_3}}", label: "{{METRIC_3_LABEL}}" },
     ],
-    testimonials: [
-      { quote: "{{TESTIMONIAL_1}}", role: "{{ROLE_1}}" },
-      { quote: "{{TESTIMONIAL_2}}", role: "{{ROLE_2}}" },
-    ],
+    // Empty until real quotes are supplied — the section shows the
+    // description block above instead of placeholder text.
+    testimonials: [],
   },
 
   howIWork: {

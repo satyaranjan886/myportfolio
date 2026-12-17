@@ -2,17 +2,25 @@ import { ScrollReveal } from "@/components/animations";
 import { Container } from "@/components/ui/container";
 import { home } from "@/content/home";
 
-const isPlaceholder = (value: string) => value.startsWith("{{");
+/** A value still containing a {{…}} placeholder must never render. */
+const isSupplied = (value: string) => !value.includes("{{");
 
 /**
- * Proof band — 2–3 testimonials (short blockquotes) + a 3-number metrics
- * strip. Placeholder lines render as a quiet "proof coming soon" state
- * rather than invented quotes.
+ * Proof band — short blockquotes + a metrics strip. Unsupplied slots
+ * ({{…}} tokens in content) are filtered out entirely; with no quotes yet,
+ * the honest description shows instead of placeholder text.
  */
 export function ProofSection({ className }: { className?: string }) {
   const { description, metrics, testimonials } = home.proof;
+  const shownMetrics = metrics.filter(
+    (m) => isSupplied(m.value) && isSupplied(m.label),
+  );
   const filledQuotes = testimonials.filter(
-    (t) => !isPlaceholder(t.quote) && t.quote.trim().length > 0,
+    (t) =>
+      isSupplied(t.quote) &&
+      isSupplied(t.role) &&
+      t.quote.trim().length > 0 &&
+      t.role.trim().length > 0,
   );
 
   return (
@@ -30,9 +38,9 @@ export function ProofSection({ className }: { className?: string }) {
         </div>
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          {/* 3-number metrics strip */}
+          {/* Metrics strip — supplied metrics only */}
           <div className="grid content-start gap-px overflow-hidden rounded-[var(--ds-radius-lg)] border border-border bg-border sm:grid-cols-3 lg:grid-cols-1">
-            {metrics.map((m, i) => (
+            {shownMetrics.map((m, i) => (
               <div key={i} className="bg-card p-6">
                 <ScrollReveal delayMs={i * 80}>
                   <p className="font-mono text-3xl font-semibold tracking-tight text-foreground">

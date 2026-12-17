@@ -13,9 +13,15 @@ import { cn } from "@/lib/utils";
  * paints instantly, with JS off, and LCP is not deferred to hydration.
  * (Scroll-reveal is reserved for below-the-fold section headers + cards.)
  */
+/** A metric slot still containing a {{…}} placeholder must never render. */
+const isSupplied = (value: string) => !value.includes("{{");
+
 export function HeroSection({ className }: { className?: string }) {
   const h = home.hero;
   const resumeHref = absoluteAssetPath(h.secondaryCta.href);
+  const metrics = h.metrics.filter(
+    (m) => isSupplied(m.value) && isSupplied(m.label),
+  );
 
   return (
     <section
@@ -36,9 +42,10 @@ export function HeroSection({ className }: { className?: string }) {
             {h.valueProp}
           </p>
 
-          {/* 3-metric proof line */}
+          {/* Metric proof line — only supplied metrics render */}
+          {metrics.length > 0 ? (
           <dl className="flex flex-wrap gap-x-10 gap-y-4">
-            {h.metrics.map((m) => (
+            {metrics.map((m) => (
               <div key={m.label} className="space-y-1">
                 <dt className="sr-only">{m.label}</dt>
                 <dd>
@@ -52,6 +59,7 @@ export function HeroSection({ className }: { className?: string }) {
               </div>
             ))}
           </dl>
+          ) : null}
 
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link

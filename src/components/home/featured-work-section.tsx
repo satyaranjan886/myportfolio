@@ -45,7 +45,13 @@ export function FeaturedWorkSection({ className }: { className?: string }) {
         <ul className="grid gap-px overflow-hidden rounded-[var(--ds-radius-lg)] border border-border bg-border lg:grid-cols-2">
           {featured.map((project, i) => {
             const isNda = project.access.type === "nda";
-            const outcome = outcomes[project.slug] ?? project.shortDescription;
+            // A slot still holding a {{…}} placeholder falls back to the
+            // data-driven shortDescription — tokens never render.
+            const rawOutcome = outcomes[project.slug];
+            const outcome =
+              rawOutcome && !rawOutcome.includes("{{")
+                ? rawOutcome
+                : project.shortDescription;
             // duration (e.g. "2024 Jun to 2024 Oct") lives in the data-driven
             // shortDescription; surface the start year in the eyebrow.
             const year = project.shortDescription.match(/\b(19|20)\d{2}\b/)?.[0] ?? "";
